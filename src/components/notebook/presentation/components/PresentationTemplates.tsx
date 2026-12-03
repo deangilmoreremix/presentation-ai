@@ -69,7 +69,7 @@ export function PresentationTemplates() {
         <Tabs defaultValue="layouts" className="gap-0">
           <TabsList className="mx-4 mt-3 w-fit sm:mx-6">
             <TabsTrigger value="layouts">Smart Layouts</TabsTrigger>
-            <TabsTrigger value="free-ppt">Free PPT Templates</TabsTrigger>
+            <TabsTrigger value="free-ppt">PPT Templates</TabsTrigger>
           </TabsList>
           <TabsContent value="layouts">
             <TemplateLibrary isSidebarVisible={isSidebarVisible} />

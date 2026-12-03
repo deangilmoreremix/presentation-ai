@@ -117,7 +117,7 @@ export function useTemplatePresentationCreator() {
           });
         }
       } catch (error) {
-        console.error("Error creating presentation from free template:", error);
+        console.error("Error creating presentation from PPT template:", error);
         toast.error("Failed to create presentation", { id: toastId });
       } finally {
         setIsCreating(false);

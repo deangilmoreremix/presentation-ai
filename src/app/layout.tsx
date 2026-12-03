@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/provider/theme-provider";
 import { TipProvider } from "@/components/onboarding/TipProvider";
 import { GlobalGenerationManagers } from "@/components/notebook/GlobalGenerationManagers";
 import { AppErrorBoundary } from "@/components/app-error-boundary";
+import { Toaster } from "@/components/ui/sonner";
 import {
   SetupRequired,
   getMissingRequiredEnv,
@@ -52,6 +53,7 @@ export default async function RootLayout({
                 <AppErrorBoundary>
                   {children}
                   <GlobalGenerationManagers />
+                  <Toaster richColors position="top-center" />
                 </AppErrorBoundary>
               </TipProvider>
             </ThemeProvider>

@@ -20,13 +20,13 @@ export default function TemplatesPage() {
           <div className="text-center mb-8">
             <h1 className="text-3xl md:text-4xl font-bold mb-4">Presentation Templates</h1>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Start from a smart layout or one of 595 free designer decks. Click any template to start creating.
+              Start from a smart layout or one of 595 designer decks. Click any template to start creating.
             </p>
           </div>
 
           <Tabs defaultValue="free-ppt">
             <TabsList className="mx-auto mb-4 flex w-fit">
-              <TabsTrigger value="free-ppt">Free PPT Templates</TabsTrigger>
+              <TabsTrigger value="free-ppt">PPT Templates</TabsTrigger>
               <TabsTrigger value="layouts">Smart Layouts</TabsTrigger>
             </TabsList>
 

@@ -12,7 +12,7 @@ import { type ThemeProperties } from "@/lib/presentation/themes";
 import { createPresentation } from "./presentationActions";
 
 /**
- * Create a presentation from a Free PPT Templates catalog entry: one
+ * Create a presentation from a PPT Templates catalog entry: one
  * background-image slide per template page. `themeData` is the theme the
  * client extracted from the template's .pptx (extraction needs DOMParser, so
  * it runs in the browser); when valid it is saved as a custom theme.

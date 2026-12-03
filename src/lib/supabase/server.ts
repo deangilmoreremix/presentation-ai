@@ -3,6 +3,7 @@ import "server-only";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 /**
  * Server-side Supabase client using cookie-based auth.
@@ -90,9 +91,49 @@ export type CurrentUser = {
  */
 export const ANONYMOUS_USER_ID = "00000000-0000-0000-0000-000000000000";
 
+/**
+ * Every user-owned table references `public.users(clerk_id)`, so a signed-in
+ * user needs a row there before any write. The Clerk webhook may not be
+ * configured, so create the row on demand (once per request).
+ */
+const ensureAppUser = cache(async (clerkId: string): Promise<void> => {
+  const supabase = await createClient();
+  if (!supabase) return;
+
+  let email: string | null = null;
+  let name: string | null = null;
+  let image: string | null = null;
+  try {
+    const clerkUser = await currentUser();
+    email = clerkUser?.primaryEmailAddress?.emailAddress ?? null;
+    name =
+      [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(" ") ||
+      null;
+    image = clerkUser?.imageUrl ?? null;
+  } catch {
+    // Profile details are optional; the clerk_id alone satisfies the FKs.
+  }
+
+  const { error } = await supabase.from("users").upsert(
+    {
+      clerk_id: clerkId,
+      email,
+      name,
+      image,
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "clerk_id" },
+  );
+  if (error) {
+    console.error("Failed to sync Clerk user to public.users:", error);
+  }
+});
+
 export async function getClerkUserId(): Promise<string> {
   const { userId } = await auth();
-  return userId ?? ANONYMOUS_USER_ID;
+  if (!userId) return ANONYMOUS_USER_ID;
+  await ensureAppUser(userId);
+  return userId;
 }
 
 export async function getCurrentUser(): Promise<CurrentUser> {

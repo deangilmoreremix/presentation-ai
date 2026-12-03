@@ -4,7 +4,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
-  ExternalLink,
   LayoutGrid,
   Loader2,
   Search,
@@ -81,7 +80,7 @@ export function FreePptTemplateGallery() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder={`Search ${templates.length} free templates (e.g. "pitch deck blue")`}
+          placeholder={`Search ${templates.length} templates (e.g. "pitch deck blue")`}
           className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
       </div>
@@ -149,16 +148,16 @@ export function FreePptTemplateGallery() {
       )}
 
       <p className="text-center text-xs text-muted-foreground">
-        Templates from{" "}
+        Template designs by{" "}
         <a
           href={FREE_PPT_TEMPLATE_SOURCE_URL}
           target="_blank"
           rel="noreferrer"
           className="underline"
         >
-          free-ppt-template
-        </a>{" "}
-        by ppttemplate.ai, licensed CC BY 4.0.
+          ppttemplate.ai
+        </a>
+        , licensed CC BY 4.0.
       </p>
 
       <FreePptTemplatePreviewDialog
@@ -287,16 +286,6 @@ function FreePptTemplatePreviewDialog({
             </div>
 
             <div className="flex flex-wrap justify-end gap-2">
-              <Button variant="ghost" asChild>
-                <a
-                  href={`https://ppttemplate.ai/templates/${template.slug}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <ExternalLink className="mr-2 size-4" />
-                  View source
-                </a>
-              </Button>
               <Button variant="outline" asChild>
                 <a href={getFreePptPptxUrl(template)} download>
                   <Download className="mr-2 size-4" />
