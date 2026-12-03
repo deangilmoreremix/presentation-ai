@@ -206,10 +206,18 @@ export async function createPresentation({
       return { success: false, message: "Failed to create presentation" };
     }
 
+    // Callers navigate to /presentation/<id> and the editor loads by
+    // base_documents.id, so expose the document id (and its title) as the
+    // presentation's id; the presentations row id stays available.
     return {
       success: true,
       message: "Presentation created successfully",
-      presentation,
+      presentation: {
+        ...presentation,
+        presentationId: presentation.id as string,
+        id: doc.id as string,
+        title: sanitizedTitle || "Untitled Presentation",
+      },
     };
   } catch (error) {
     console.error(error);
@@ -637,7 +645,13 @@ export async function duplicatePresentation(id: string, newTitle?: string) {
     return {
       success: true,
       message: "Presentation duplicated successfully",
-      presentation: duplicated,
+      // Same shape as createPresentation: id is the base_documents id.
+      presentation: {
+        ...duplicated,
+        presentationId: duplicated.id as string,
+        id: newDoc.id as string,
+        title: sanitizedTitle ?? `(Copy) ${sanitizeHtml(original.title)}`,
+      },
     };
   } catch (error) {
     console.error(error);
