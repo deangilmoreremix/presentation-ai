@@ -101,6 +101,9 @@ export function buildFreePptTemplateSlide(
     content: [{ type: "p", children: [{ text: "" }] }],
     layoutType: "background",
     alignment: "center",
+    // Template pages are 16:9 renders; match the slide so nothing is cropped.
+    formatCategory: "presentation",
+    aspectRatio: { type: "ratio", value: "16:9" },
     rootImage: {
       query: `${template.title} — slide ${pageIndex + 1}`,
       url,

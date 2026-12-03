@@ -67,6 +67,7 @@ describe("free-ppt-templates slides", () => {
     const previews = getFreePptPreviewUrls(t!);
     slides.forEach((slide, i) => {
       expect(slide.layoutType).toBe("background");
+      expect(slide.aspectRatio).toEqual({ type: "ratio", value: "16:9" });
       expect(slide.rootImage?.url).toBe(previews[i]);
       expect(slide.content.length).toBeGreaterThan(0);
     });
