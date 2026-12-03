@@ -60,3 +60,6 @@ test-results/
 
 # clerk configuration (can include secrets)
 /.clerk/
+
+# Temporary archives written by the Netlify MCP deploy uploader
+deploy-*.zip
