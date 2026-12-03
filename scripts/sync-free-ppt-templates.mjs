@@ -20,6 +20,32 @@ const SOURCE_URL =
 const CDN_BASE = "https://cdn.ppttemplate.ai/templates";
 const NOISE_TAGS = new Set(["powerpoint template", "google slides"]);
 
+// Product copy shouldn't advertise "free". Boilerplate sentences about editing
+// for free are dropped; descriptive sentences just lose the word.
+const BOILERPLATE = /^(edit|customi[sz]e|free)\b/i;
+
+function cleanDescription(text) {
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .flatMap((sentence) => {
+      if (!/\bfree\b/i.test(sentence)) return [sentence];
+      if (BOILERPLATE.test(sentence)) return [];
+      return [
+        sentence
+          .replace(/,?\s*and free (use|access|edits|PPT|PowerPoint)\b[^.]*/i, "")
+          .replace(/\s*(and share )?for free\b/i, (m, share) => (share ? " and share" : ""))
+          .replace(/\b(edit|download)( it)? free\b/gi, "$1$2")
+          .replace(/\ba free\s+([aeiou])/gi, "an $1")
+          .replace(/\ba free\b/gi, "a")
+          .replace(/\bfree\s+/gi, "")
+          .replace(/\s+([.,])/g, "$1")
+          .replace(/,\s*\./g, "."),
+      ];
+    })
+    .join(" ")
+    .trim();
+}
+
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outFile = path.join(root, "src/data/free-ppt-templates.json");
 
@@ -40,7 +66,7 @@ const templates = index.map((t) => {
   return {
     slug: t.slug,
     title: t.title,
-    description: t.description,
+    description: cleanDescription(t.description),
     category: t.category,
     categoryName: t.category_name,
     type: t.template_type,

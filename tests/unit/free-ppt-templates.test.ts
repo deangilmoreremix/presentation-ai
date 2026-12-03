@@ -22,6 +22,14 @@ describe("free-ppt-templates catalog", () => {
     }
   });
 
+  it('never advertises templates as "free"', async () => {
+    const templates = await loadFreePptTemplates();
+    const offending = templates.filter((t) =>
+      /\bfree\b/i.test(`${t.title} ${t.description} ${t.tags.join(" ")}`),
+    );
+    expect(offending.map((t) => t.slug)).toEqual([]);
+  });
+
   it("derives CDN urls from the slug", async () => {
     const [t] = await loadFreePptTemplates();
     const base = `https://cdn.ppttemplate.ai/templates/${t!.slug}/v3`;
