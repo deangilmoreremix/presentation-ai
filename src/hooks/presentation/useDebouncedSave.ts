@@ -4,6 +4,7 @@ import { getPersistablePresentationTheme } from "@/lib/presentation/theme-resolu
 import { usePresentationState } from "@/states/presentation-state";
 import debounce from "lodash.debounce";
 import { useCallback, useEffect } from "react";
+import { toast } from "sonner";
 
 interface UseDebouncedSaveOptions {
   /**
@@ -58,7 +59,7 @@ export const useDebouncedSave = (options: UseDebouncedSaveOptions = {}) => {
         try {
           setSavingStatus("saving");
 
-          await updatePresentation({
+          const result = await updatePresentation({
             id: currentPresentationId,
             content: {
               slides,
@@ -89,6 +90,14 @@ export const useDebouncedSave = (options: UseDebouncedSaveOptions = {}) => {
             }),
           });
 
+          if (!result.success) {
+            // Surface failures instead of silently claiming the save worked.
+            toast.error(result.message ?? "Failed to save presentation", {
+              id: "presentation-save-error",
+            });
+            setSavingStatus("idle");
+            return;
+          }
           setSavingStatus("saved");
           // Reset to idle after 2 seconds
           setTimeout(() => {
@@ -145,7 +154,7 @@ export const useDebouncedSave = (options: UseDebouncedSaveOptions = {}) => {
     try {
       setSavingStatus("saving");
 
-      await updatePresentation({
+      const result = await updatePresentation({
         id: currentPresentationId,
         content: {
           slides,
@@ -176,6 +185,13 @@ export const useDebouncedSave = (options: UseDebouncedSaveOptions = {}) => {
         }),
       });
 
+      if (!result.success) {
+        toast.error(result.message ?? "Failed to save presentation", {
+          id: "presentation-save-error",
+        });
+        setSavingStatus("idle");
+        return;
+      }
       setSavingStatus("saved");
       // Reset to idle after 2 seconds
       setTimeout(() => {

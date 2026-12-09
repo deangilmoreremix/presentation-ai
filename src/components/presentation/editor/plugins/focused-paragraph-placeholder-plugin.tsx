@@ -386,7 +386,7 @@ const PlaceholderActionButton = React.forwardRef<
       type={type}
       contentEditable={false}
       className={cn(
-        "inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-(--presentation-muted)/30 bg-(--presentation-background)/85 px-1.5 text-[13px] leading-none font-medium text-(--presentation-muted-foreground)/70 shadow-xs transition-[background-color,border-color,color,box-shadow]",
+        "pointer-events-auto inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full border border-(--presentation-muted)/30 bg-(--presentation-background)/85 px-1.5 text-[13px] leading-none font-medium text-(--presentation-muted-foreground)/70 shadow-xs transition-[background-color,border-color,color,box-shadow]",
         "hover:border-(--presentation-text)/45 hover:bg-(--presentation-card-background) hover:text-(--presentation-text) hover:shadow-sm",
         "focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-hidden",
         className,
@@ -527,7 +527,10 @@ export function FocusedParagraphPlaceholder(props: PlateElementProps) {
         <div
           contentEditable={false}
           className={cn(
-            "absolute top-1/2 z-10 flex -translate-y-1/2 flex-nowrap items-center gap-2 overflow-hidden whitespace-nowrap",
+            // Let clicks fall through to the paragraph so the caret lands in
+            // editable text (a caret inside this overlay can't be mapped to a
+            // Slate point and typing is lost); only the buttons take clicks.
+            "pointer-events-none absolute top-1/2 z-10 flex -translate-y-1/2 flex-nowrap items-center gap-2 overflow-hidden whitespace-nowrap select-none",
             isRootLevel
               ? "right-4.5 left-4.5 md:right-8.5 md:left-8.5"
               : "right-0 left-0",
@@ -571,7 +574,7 @@ export function FocusedParagraphPlaceholder(props: PlateElementProps) {
               type="button"
               aria-label="Close block search"
               contentEditable={false}
-              className="inline-flex size-8 items-center justify-center rounded-full text-(--presentation-muted-foreground) transition-colors hover:bg-(--presentation-muted-foreground)/15 hover:text-(--presentation-text)"
+              className="pointer-events-auto inline-flex size-8 items-center justify-center rounded-full text-(--presentation-muted-foreground) transition-colors hover:bg-(--presentation-muted-foreground)/15 hover:text-(--presentation-text)"
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
