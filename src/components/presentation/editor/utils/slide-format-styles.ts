@@ -95,6 +95,13 @@ export function getSlideCustomStyles(
   // For presentation format, we rely on the CSS classes (min-h-dvh! w-full)
   const shouldApplyDimensions =
     !isPresenting || initialContent?.formatCategory === "social";
+  // Fixed-ratio background slides (e.g. 16:9 template pages) fill the editor
+  // box exactly, but in present mode the slide stretches to the viewport;
+  // "cover" would crop the page there, so show the whole image instead.
+  const fitWholeBackground =
+    isPresenting &&
+    initialContent?.layoutType === "background" &&
+    initialContent?.aspectRatio?.type === "ratio";
 
   return {
     borderRadius: isPresenting
@@ -116,7 +123,7 @@ export function getSlideCustomStyles(
       initialContent?.rootImage?.url
         ? `url(${initialContent.rootImage.url})`
         : undefined,
-    backgroundSize: "cover",
+    backgroundSize: fitWholeBackground ? "contain" : "cover",
     backgroundPosition: "center",
     backgroundRepeat: "no-repeat",
     // Typography
