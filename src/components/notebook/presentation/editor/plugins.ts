@@ -89,6 +89,7 @@ import {
   SnakeItemPlugin,
 } from "./plugins/diagram-components-plugin";
 import { EmptyBlockPlugin } from "./plugins/empty-block";
+import { SelectionGuardPlugin } from "@/components/presentation/editor/plugins/selection-guard-plugin";
 import { FlexBoxPlugin } from "./plugins/flex-box-plugin";
 import { FocusedParagraphPlaceholderPlugin } from "./plugins/focused-paragraph-placeholder-plugin-config";
 import { GeneratingPlugin } from "./plugins/generating-plugin";
@@ -205,6 +206,7 @@ export const presentationPlugins = [
   ...FloatingToolbarKit,
   ...LayoutFloatingToolbarKit,
   EmptyBlockPlugin,
+  SelectionGuardPlugin,
 
   // Custom ELements
   VisualizationListPlugin,
