@@ -5,13 +5,13 @@ import { WelcomeOverlay } from "@/components/onboarding/WelcomeOverlay";
 import { useWelcomeOverlay } from "@/hooks/onboarding/useWelcomeOverlay";
 
 export default function PresentationPage() {
-  const { dismiss } = useWelcomeOverlay(() => {
+  const { isVisible, dismiss } = useWelcomeOverlay(() => {
     // onClose callback - overlay dismissed
   });
 
   return (
     <>
-      <WelcomeOverlay onClose={dismiss} />
+      {isVisible ? <WelcomeOverlay onClose={dismiss} /> : null}
       <PresentationDashboard />
     </>
   );
