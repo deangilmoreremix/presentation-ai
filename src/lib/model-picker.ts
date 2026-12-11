@@ -139,6 +139,7 @@ async function ensureLMStudioModelIsReady(modelId: string): Promise<void> {
 export function assertModelIsConfigured(
   modelProviderOrModel: string,
   modelId?: string,
+  apiKey?: string | null,
 ) {
   const selection = resolveModelSelection(modelProviderOrModel, modelId);
   const selectedOpenAIModel = selection.modelId || "gpt-4o-mini";
@@ -152,14 +153,14 @@ export function assertModelIsConfigured(
     throw new Error("An LM Studio model must be selected before continuing.");
   }
 
-  if (selection.provider === "openai" && !env.OPENAI_API_KEY?.trim()) {
+  if (selection.provider === "openai" && !apiKey?.trim() && !env.OPENAI_API_KEY?.trim()) {
     modelLogger.error("Model configuration failed", undefined, {
       provider: selection.provider,
       modelId: selectedOpenAIModel,
       reason: "missing_openai_api_key",
     });
     throw new Error(
-      `OPENAI_API_KEY is required when using the OpenAI model "${selectedOpenAIModel}".`,
+      `No OpenAI API key is configured for "${selectedOpenAIModel}". Add your OpenAI API key in Settings.`,
     );
   }
 

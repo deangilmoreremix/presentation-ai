@@ -17,6 +17,7 @@ import {
   type InfographicOrientation,
   type InfographicSlideLayout,
 } from "@/lib/presentation/infographic-layout";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 const INFOGRAPHIC_MODEL = "google/gemini-3-flash-preview";
 
@@ -246,7 +247,7 @@ export async function POST(req: Request) {
         ["system", SYSTEM_PROMPT],
         ["user", USER_PROMPT],
       ]),
-      modelPicker(INFOGRAPHIC_MODEL),
+      modelPicker(INFOGRAPHIC_MODEL, undefined, await resolveOpenAIKey()),
     ]);
 
     const stream = await promptToDiagramChain.stream({

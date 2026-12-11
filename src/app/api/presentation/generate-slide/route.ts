@@ -8,6 +8,7 @@ import { PromptTemplate } from "@langchain/core/prompts";
 import { RunnableSequence } from "@langchain/core/runnables";
 import { NextResponse } from "next/server";
 import { LAYOUT_REFERENCE } from "@/lib/presentation/layout-catalog";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 interface GenerateSlideRequest {
   prompt: string;
@@ -241,7 +242,7 @@ export async function POST(req: Request) {
       modelId: "gpt-4o-mini",
     });
     try {
-      assertModelIsConfigured("gpt-4o-mini");
+      assertModelIsConfigured("gpt-4o-mini", undefined, await resolveOpenAIKey(apiKey));
     } catch (error) {
       routeLogger.error(
         "Single slide generation request rejected: invalid model configuration",
@@ -267,7 +268,7 @@ export async function POST(req: Request) {
     const promptTemplate = PromptTemplate.fromTemplate(
       isImageSlide ? singleImageSlideTemplate : singleSlideTemplate,
     );
-    const chain = RunnableSequence.from([promptTemplate, model(apiKey)]);
+    const chain = RunnableSequence.from([promptTemplate, model(await resolveOpenAIKey(apiKey))]);
 
     const input = isImageSlide
       ? {

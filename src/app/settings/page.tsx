@@ -186,7 +186,17 @@ export default function SettingsPage() {
               OpenAI API Key
             </CardTitle>
             <CardDescription>
-              Your personal OpenAI API key powers text and image generation. You can manage it here.
+              Your personal OpenAI API key powers text and image generation. You can manage it here.{" "}
+              Get a key at{" "}
+              <a
+                href="https://platform.openai.com/api-keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                platform.openai.com/api-keys
+              </a>
+              .
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

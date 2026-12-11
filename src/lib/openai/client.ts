@@ -1,21 +1,21 @@
-import { env } from "@/env";
 import OpenAI from "openai";
+import { getStoredUserApiKey, resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 /**
  * Creates an OpenAI client with the provided API key or fallback.
  * Used by all AI generation actions.
- * Note: Database-dependent API key resolution removed - uses provided key or env var only.
+ * Key order: the provided key, then the signed-in user's server-stored key,
+ * then OPENAI_API_KEY.
  *
  * This module is safe to import even when OPENAI_API_KEY is missing.
  * The missing-key check happens lazily inside getOpenAIClient().
  */
 export async function getOpenAIClient(_userId?: string, providedApiKey?: string): Promise<OpenAI> {
-  // Use provided API key, or fall back to environment
-  const apiKey = providedApiKey || env.OPENAI_API_KEY;
+  const apiKey = await resolveOpenAIKey(providedApiKey);
 
   if (!apiKey) {
     throw new Error(
-      "OpenAI API key is required. Provide one via apiKey parameter or set OPENAI_API_KEY in your environment."
+      "No OpenAI API key is configured. Add your OpenAI API key in Settings."
     );
   }
 
@@ -26,12 +26,8 @@ export async function getOpenAIClient(_userId?: string, providedApiKey?: string)
 }
 
 /**
- * Stub function for user API key resolution.
- * Database-dependent key lookup removed - returns null to fall back to env var.
- * In Supabase architecture, users provide their API key via the apiKey parameter.
+ * Returns the user's server-stored OpenAI key, or null to fall back to OPENAI_API_KEY.
  */
-export async function resolveUserApiKey(_userId?: string): Promise<string | null> {
-  // No database lookup in Supabase-only architecture
-  // Returns null to trigger fallback to env.OPENAI_API_KEY
-  return null;
+export async function resolveUserApiKey(userId?: string): Promise<string | null> {
+  return userId ? getStoredUserApiKey(userId) : null;
 }

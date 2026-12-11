@@ -16,6 +16,7 @@ import {
   presentationGenerationPromptTemplate,
   type PresentationGenerationPromptInput,
 } from "@/lib/presentation/generation-prompt";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 type SlidesRequest = Omit<PresentationGenerationPromptInput, "currentDate"> & {
   modelId?: string;
@@ -85,7 +86,7 @@ export async function POST(req: Request) {
     });
 
     try {
-      assertModelIsConfigured(modelProvider, modelId);
+      assertModelIsConfigured(modelProvider, modelId, await resolveOpenAIKey(apiKey));
     } catch (error) {
       routeLogger.error(
         "Presentation generation request rejected: invalid model configuration",
@@ -130,7 +131,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const model = modelPicker(modelProvider, modelId, apiKey);
+    const model = modelPicker(modelProvider, modelId, await resolveOpenAIKey(apiKey));
     const chain = RunnableSequence.from([
       presentationGenerationPromptTemplate,
       model,

@@ -19,6 +19,7 @@ import {
 } from "ai";
 import { createAgent } from "langchain";
 import { NextResponse } from "next/server";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 interface OutlineRequest {
   messages?: UIMessage[];
@@ -266,7 +267,7 @@ export async function POST(req: Request) {
       day: "numeric",
     });
     try {
-      assertModelIsConfigured(modelProvider, modelId);
+      assertModelIsConfigured(modelProvider, modelId, await resolveOpenAIKey(apiKey));
     } catch (error) {
       routeLogger.error("Outline request rejected: invalid model configuration", error, {
         requestId,
@@ -307,7 +308,7 @@ export async function POST(req: Request) {
     }
 
     const agent = createAgent({
-      model: modelPicker(modelProvider, modelId, apiKey),
+      model: modelPicker(modelProvider, modelId, await resolveOpenAIKey(apiKey)),
       tools: webSearch ? [search_tool] : [],
       systemPrompt:
         buildOutlineSystemPrompt({

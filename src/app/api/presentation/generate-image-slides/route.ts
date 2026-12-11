@@ -11,6 +11,7 @@ import { toUIMessageStream } from "@ai-sdk/langchain";
 import { PromptTemplate } from "@langchain/core/prompts";
 import { RunnableSequence } from "@langchain/core/runnables";
 import { NextResponse } from "next/server";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 interface ImageSlidesRequest {
   title: string;
@@ -142,7 +143,7 @@ export async function POST(req: Request) {
       presentationId,
     });
     try {
-      assertModelIsConfigured(modelProvider, modelId);
+      assertModelIsConfigured(modelProvider, modelId, await resolveOpenAIKey(apiKey));
     } catch (error) {
       routeLogger.error(
         "Image slide generation request rejected: invalid model configuration",
@@ -185,7 +186,7 @@ export async function POST(req: Request) {
         { status: 503 },
       );
     }
-    const model = modelPicker(modelProvider, modelId, apiKey);
+    const model = modelPicker(modelProvider, modelId, await resolveOpenAIKey(apiKey));
     const chain = RunnableSequence.from([prompt, model]);
 
     routeLogger.info("Image slide generation started", {

@@ -8,6 +8,7 @@ import {
 import { env } from "@/env";
 import { OPENAI_RESPONSES_MODEL } from "@/constants/image-models";
 import { csrfGuard } from "@/lib/csrf";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 const CLIENT_TOOLS = new Set([
   "edit_slide_properties",
@@ -353,7 +354,7 @@ export async function POST(req: Request) {
     const presentationId = body.id ?? "default";
 
     const messages: UIMessage[] = Array.isArray(body.messages) ? body.messages : [];
-    const apiKey = body.apiKey || env.OPENAI_API_KEY;
+    const apiKey = await resolveOpenAIKey(body.apiKey);
     const openai = apiKey ? new OpenAI({ apiKey }) : null;
     const input = buildInput(messages);
 

@@ -44,7 +44,7 @@ export async function generateSlideImageAction(
   }
 
   try {
-    const openai = await getOpenAIClient(apiKey);
+    const openai = await getOpenAIClient(undefined, apiKey);
 
     const tool: Record<string, unknown> = {
       type: "image_generation",

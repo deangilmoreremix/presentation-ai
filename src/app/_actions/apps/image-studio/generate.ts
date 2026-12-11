@@ -69,7 +69,7 @@ async function generateOpenAIImage(
     mask?: { url?: string; base64?: string; x?: number; y?: number; width?: number; height?: number };
   },
 ) {
-  const openai = await getOpenAIClient(apiKey);
+  const openai = await getOpenAIClient(undefined, apiKey);
 
   const tool: Record<string, unknown> = {
     type: "image_generation",
@@ -188,7 +188,7 @@ export async function generateImageStreamAction(
   },
 ) {
   try {
-    const openai = await getOpenAIClient(apiKey);
+    const openai = await getOpenAIClient(undefined, apiKey);
 
     const tool: Record<string, unknown> = {
       type: "image_generation",

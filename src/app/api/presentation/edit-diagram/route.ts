@@ -10,6 +10,7 @@ import { csrfGuard } from "@/lib/csrf";;
 import { templates } from "@/constants/antv-templates";
 import { modelPicker } from "@/lib/modelPicker";
 import { logger } from "@/lib/observability/server/logger";
+import { resolveOpenAIKey } from "@/lib/ai/user-api-key";
 
 const INFOGRAPHIC_MODEL = "google/gemini-3-flash-preview";
 
@@ -224,7 +225,7 @@ export async function POST(req: Request) {
     const templateList = organizeTemplates(templates);
     const editDiagramChain = RunnableSequence.from([
       PromptTemplate.fromTemplate(SYSTEM_PROMPT),
-      modelPicker(INFOGRAPHIC_MODEL),
+      modelPicker(INFOGRAPHIC_MODEL, undefined, await resolveOpenAIKey()),
     ]);
 
     const stream = await editDiagramChain.stream({

@@ -118,7 +118,7 @@ export async function generateInfographicImageAction({
       "smart.server.image_generation.model": actualModel,
     });
 
-    const openai = await getOpenAIClient(apiKey);
+    const openai = await getOpenAIClient(undefined, apiKey);
 
     const tool: Record<string, unknown> = {
       type: "image_generation",

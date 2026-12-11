@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { appLogger } from "@/lib/observability/logger";
 import { decryptApiKey, encryptApiKey, validateKeyFormat } from "@/lib/crypto/key-encryption";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getClerkUserId } from "@/lib/supabase/server";
 import { auth } from "@clerk/nextjs/server";
 
 /**
@@ -26,7 +26,7 @@ export async function GET(request: Request) {
       const { data: user, error } = await supabase
         .from("users")
         .select("openai_api_key_encrypted, openai_api_key_iv")
-        .eq("id", userId)
+        .eq("clerk_id", userId)
         .maybeSingle<{ openai_api_key_encrypted: string | null; openai_api_key_iv: string | null }>();
 
       if (error) {
@@ -87,6 +87,8 @@ export async function POST(request: Request) {
 
     if (storage === "server" && userId) {
       try {
+        // Make sure the user's row exists before writing the key to it.
+        await getClerkUserId();
         const supabase = await createClient();
         if (!supabase) {
           return NextResponse.json({ error: "Database not configured" }, { status: 500 });
@@ -99,7 +101,7 @@ export async function POST(request: Request) {
             openai_api_key_encrypted: encrypted,
             openai_api_key_iv: iv,
           })
-          .eq("id", userId);
+          .eq("clerk_id", userId);
 
         if (error) {
           appLogger.error("Failed to save API key to database", { error });
@@ -128,7 +130,7 @@ export async function POST(request: Request) {
             openai_api_key_encrypted: null,
             openai_api_key_iv: null,
           })
-          .eq("id", userId);
+          .eq("clerk_id", userId);
 
         if (error) {
           appLogger.error("Failed to clear server API key", { error });
@@ -168,7 +170,7 @@ export async function DELETE() {
             openai_api_key_encrypted: null,
             openai_api_key_iv: null,
           })
-          .eq("id", userId);
+          .eq("clerk_id", userId);
 
         if (error) {
           appLogger.error("Failed to delete API key from database", { error });
