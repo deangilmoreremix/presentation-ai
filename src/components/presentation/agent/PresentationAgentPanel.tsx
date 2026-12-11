@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Bot, Send, Square, TrashIcon, X } from "lucide-react";
+import { AlertTriangle, Bot, Send, Square, TrashIcon, X } from "lucide-react";
 import { useChat, type UIMessage } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { useClearPresentationChat } from "@/hooks/presentation/useClearPresentationChat";
 import { usePresentationState } from "@/states/presentation-state";
 import { executeToolCall } from "@/hooks/presentation/agentTools";
+import { getApiKey } from "@/lib/key-storage";
+import { describeAgentError } from "@/lib/ai/agent-errors";
 import {
   getToolInputArgs,
   getToolName,
@@ -43,6 +45,9 @@ export function PresentationAgentPanel() {
     status,
     addToolResult,
     setMessages,
+    error,
+    clearError,
+    regenerate,
   } = useChat<UIMessage>({
     transport: new DefaultChatTransport({
       api: "/api/agent/presentation",
@@ -54,7 +59,13 @@ export function PresentationAgentPanel() {
       }) => {
         return {
           api,
-          body: { ...body, id: currentPresentationId, messages },
+          body: {
+            ...body,
+            id: currentPresentationId,
+            messages,
+            // Like the other AI features, prefer the user's own key from Settings.
+            apiKey: getApiKey() ?? undefined,
+          },
           headers,
         };
       },
@@ -201,6 +212,33 @@ export function PresentationAgentPanel() {
           </>
         )}
       </div>
+
+      {error ? (
+        <div
+          role="alert"
+          className="mx-3 mb-2 flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+        >
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <div className="flex-1 space-y-2">
+            <p>{describeAgentError(error)}</p>
+            <div className="flex gap-2">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => {
+                  clearError();
+                  void regenerate();
+                }}
+              >
+                Retry
+              </Button>
+              <Button size="sm" variant="ghost" onClick={clearError}>
+                Dismiss
+              </Button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       <div className="border-t p-3">
         {isStreaming ? (
