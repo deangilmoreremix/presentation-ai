@@ -28,6 +28,11 @@ export const clerkAppearance = {
     formButtonPrimary: "!bg-primary !text-primary-foreground hover:!bg-primary/90 !shadow-none",
     formFieldInput: "!border !border-input !bg-background",
     otpCodeFieldInput: "!border !border-input !bg-background",
+    // Leave / delete organization and delete account: red outlined buttons
+    profileSectionPrimaryButton__organizationDanger:
+      "!text-destructive dark:!text-red-400 !border !border-destructive/40 dark:!border-red-400/40 !bg-transparent !rounded-lg !px-3.5 !py-1.5 !font-medium !shadow-none hover:!bg-destructive/10 hover:!border-destructive/60",
+    profileSectionPrimaryButton__danger:
+      "!text-destructive dark:!text-red-400 !border !border-destructive/40 dark:!border-red-400/40 !bg-transparent !rounded-lg !px-3.5 !py-1.5 !font-medium !shadow-none hover:!bg-destructive/10 hover:!border-destructive/60",
     footerActionLink: "text-foreground font-medium underline underline-offset-4 hover:text-foreground/80",
   },
 } as const;
