@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Settings, Image as ImageIcon, Presentation, Plus, Hash, Play, LayoutGrid } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SignInButton, SignUpButton, useUser, UserButton } from "@clerk/nextjs";
+import { OrganizationSwitcher, SignInButton, SignUpButton, useUser, UserButton } from "@clerk/nextjs";
 import { KeyboardShortcutsModal } from "@/components/onboarding/KeyboardShortcutsModal";
 import { ProgressiveTip } from "@/components/onboarding/ProgressiveTip";
 
@@ -189,7 +189,17 @@ export function Navigation() {
                 </Link>
               </Button>
             {isSignedIn ? (
-              <UserButton />
+              <>
+                <OrganizationSwitcher
+                  hidePersonal={false}
+                  afterSelectOrganizationUrl="/"
+                  afterSelectPersonalUrl="/"
+                  createOrganizationUrl="/organization/create"
+                  organizationProfileUrl="/organization/profile"
+                  afterCreateOrganizationUrl="/organization/profile"
+                />
+                <UserButton userProfileUrl="/user-profile" userProfileMode="navigation" />
+              </>
             ) : (
               <div className="flex items-center gap-2">
                 <SignInButton mode="modal">

@@ -78,3 +78,20 @@ and sign in.
 - **Sign-in widget never appears:** check the browser console for CSP violations
   and that the domain is configured in Clerk.
 - **`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`:** run `pnpm install` locally and commit `pnpm-lock.yaml`.
+
+## Sign-in, accounts and organizations
+
+Clerk pages live in the app, all sharing one design (`src/components/auth/AuthShell.tsx`):
+
+| Route | Purpose |
+|---|---|
+| `/sign-in`, `/sign-up` | Sign in / create an account. Accept `?redirect=/path` (same-site paths only). `/auth/signin` and `/auth/signup` forward here. |
+| `/user-profile` | Manage name, email, password and sessions |
+| `/organization/select` | Pick a workspace (personal or an organization) |
+| `/organization/create` | Create an organization |
+| `/organization/profile` | Members, invitations, roles and settings |
+
+Organizations must be switched on in the Clerk dashboard (Configure → Organizations), and
+"Force organization selection" should stay **off** so people can keep a personal workspace.
+Organizations are currently UI-only: presentations still belong to the individual user who
+created them and are not shared across an organization.

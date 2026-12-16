@@ -7,6 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { ApiKeyModal } from "@/components/settings/ApiKeyModal";
 import { Loader2, Key, Shield, Globe, Eye, EyeOff, User, Wifi, WifiOff } from "lucide-react";
 import { getApiKey, getMaskedKey, getKeyStoragePreference, removeApiKey, saveApiKey } from "@/lib/key-storage";
+import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 
 function getInitials(email: string | null): string {
@@ -173,6 +174,16 @@ export default function SettingsPage() {
                     </span>
                   </div>
                 </div>
+                {isAuthenticated && (
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href="/user-profile">Manage account</Link>
+                    </Button>
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href="/organization/select">Organizations</Link>
+                    </Button>
+                  </div>
+                )}
               </div>
             )}
           </CardContent>

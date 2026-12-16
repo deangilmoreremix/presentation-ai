@@ -2,6 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { type NextRequest } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
+import { safeRedirect } from "@/lib/auth/safe-redirect";
 
 /**
  * Public routes that do not require authentication.
@@ -152,8 +153,11 @@ const withClerk = clerkMiddleware(async (auth, request: NextRequest) => {
   if (!isPublicRoute(request)) {
     const session = await auth();
     if (!session.userId) {
-      const signInUrl = new URL("/auth/signin", request.url);
-      signInUrl.searchParams.set("redirect", pathname);
+      const signInUrl = new URL("/sign-in", request.url);
+      signInUrl.searchParams.set(
+        "redirect",
+        safeRedirect(pathname + request.nextUrl.search),
+      );
       return applySecurityHeaders(
         NextResponse.redirect(signInUrl),
       );

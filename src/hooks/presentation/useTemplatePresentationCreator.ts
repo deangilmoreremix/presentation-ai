@@ -110,7 +110,7 @@ export function useTemplatePresentationCreator() {
           router.push(`/presentation/${result.presentation.id}`);
         } else if ("requiresSignIn" in result && result.requiresSignIn) {
           toast.info(result.message, { id: toastId });
-          router.push(`/auth/signin?redirect=${encodeURIComponent("/templates")}`);
+          router.push(`/sign-in?redirect=${encodeURIComponent("/templates")}`);
         } else {
           toast.error(result.message || "Failed to create presentation", {
             id: toastId,
