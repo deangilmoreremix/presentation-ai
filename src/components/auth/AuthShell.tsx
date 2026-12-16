@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLeft, FileDown, LayoutTemplate, Sparkles } from "lucide-react";
-import { FREE_PPT_TEMPLATE_CDN } from "@/lib/presentation/free-ppt-templates";
+import { getFreePptCoverUrl } from "@/lib/presentation/free-ppt-templates";
 
 const FEATURES = [
   { icon: Sparkles, text: "Generate a full deck from a single prompt" },
@@ -15,7 +15,7 @@ const COLLAGE = [
   "agricultural-venture-pitch-deck",
   "airline-launch-strategy-slides",
   "acid-brutalist-ai-startup-slides",
-].map((slug) => `${FREE_PPT_TEMPLATE_CDN}/${slug}/00.jpg`);
+].map((slug) => getFreePptCoverUrl({ slug }));
 
 function Brand({ className = "" }: { className?: string }) {
   return (

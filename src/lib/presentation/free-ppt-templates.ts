@@ -45,7 +45,7 @@ export function getFreePptPreviewUrls(template: FreePptTemplate): string[] {
   );
 }
 
-export function getFreePptCoverUrl(template: FreePptTemplate): string {
+export function getFreePptCoverUrl(template: Pick<FreePptTemplate, "slug">): string {
   return `${templateBase(template.slug)}/00.jpg`;
 }
 
